@@ -84,12 +84,16 @@
 
         .hud-filter-pills {
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
+            overflow-x: auto;
             gap: 6px;
-            padding-bottom: 2px;
-            scrollbar-width: none;
+            padding-bottom: 4px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(212, 166, 74, 0.45) transparent;
+            -webkit-overflow-scrolling: touch;
         }
-        .hud-filter-pills::-webkit-scrollbar { display: none; }
+        .hud-filter-pills::-webkit-scrollbar { height: 3px; }
+        .hud-filter-pills::-webkit-scrollbar-thumb { background: rgba(212, 166, 74, 0.45); border-radius: 4px; }
 
         .hud-pill {
             white-space: nowrap;
@@ -275,18 +279,18 @@
         }
 
         @media (max-width: 991px) {
-            .hud-top-left { left: 12px; right: 12px; max-width: none; padding: 10px 12px; }
+            .hud-top-left { left: 10px; right: 10px; top: 10px; max-width: none; padding: 9px 11px; gap: 7px; }
             .hud-filter-pills { flex-wrap: nowrap; overflow-x: auto; }
             .hud-top-right { top: auto; bottom: 16px; right: 16px; display: none; }
-            .hud-bottom-left { width: calc(100% - 76px); left: 12px; bottom: 12px; padding: 10px 12px; }
-            .hud-place-inspector { width: calc(100% - 24px); left: 12px; bottom: 12px; }
-            .map-command-stage { height: 560px; }
+            .hud-bottom-left { width: calc(100% - 76px); left: 10px; bottom: 10px; padding: 9px 11px; }
+            .hud-place-inspector { width: calc(100% - 20px); left: 10px; bottom: 10px; }
+            .map-command-stage { height: 590px; }
             #chatFab { bottom: 148px !important; }
             #chatBadge { bottom: 182px !important; }
         }
     </style>
 </head>
-<body>
+<body class="odyssey-inner" style="background: #071329; color: #f8fafc;">
 <div th:replace="~{fragments :: topbar}"></div>
 <div th:replace="~{fragments :: navbar-interno}"></div>
 
@@ -325,7 +329,8 @@
                                 <i class="fas fa-search me-2" style="color:#d4a64a;font-size:0.85rem;"></i>
                                 <input type="text" id="mapSearchInput" placeholder="Buscar baluarte, playa, museo, restaurante o barrio..." oninput="aplicarFiltrosMapa()">
                             </div>
-                            <span class="badge rounded-pill px-3 py-2" style="background:#d4a64a;color:#071630;font-weight:800;" id="contadorMapaBadge">Cargando...</span>
+                            <span class="badge rounded-pill px-3 py-2" style="background:#d4a64a;color:#071630;font-weight:800;white-space:nowrap;" id="contadorMapaBadge">Cargando...</span>
+                            <button type="button" id="mobileLayerToggle" class="d-lg-none layer-btn px-2 py-1" style="flex:0 0 auto;border-radius:999px;border:1px solid rgba(212,166,74,0.45);" onclick="alternarCapaMovil()" title="Cambiar estilo de mapa" aria-label="Cambiar estilo de mapa">🌙</button>
                         </div>
                         <div class="hud-filter-pills">
                             <button class="hud-pill active" onclick="seleccionarCategoriaMapa('TODOS', this)">🌟 Todos</button>
@@ -478,15 +483,23 @@ let radarCircle = L.circle([centroRadar.lat, centroRadar.lng], {
 let marcadoresLayer = L.layerGroup().addTo(map);
 let rutaActivaLayer = L.layerGroup().addTo(map);
 
+let modoMapaActual = 'voyager';
 function cambiarCapaMapa(clave, btn) {
+    modoMapaActual = clave;
     document.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    if (btn) btn.classList.add('active');
     const tilePane = map.getPane('tilePane');
     if (tilePane) {
         tilePane.style.filter = (clave === 'dark')
             ? 'invert(92%) hue-rotate(180deg) brightness(95%) contrast(90%)'
             : '';
     }
+    const mobBtn = document.getElementById('mobileLayerToggle');
+    if (mobBtn) mobBtn.textContent = (clave === 'dark') ? '🗺️' : '🌙';
+}
+function alternarCapaMovil() {
+    const nuevo = (modoMapaActual === 'dark') ? 'voyager' : 'dark';
+    cambiarCapaMapa(nuevo, null);
 }
 
 function crearPinHtml(emoji) {

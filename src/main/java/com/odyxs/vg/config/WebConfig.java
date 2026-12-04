@@ -10,6 +10,8 @@ import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
 import org.springframework.web.servlet.i18n.CookieLocaleResolver;
+import org.springframework.web.servlet.resource.ResourceUrlEncodingFilter;
+import org.springframework.web.servlet.resource.VersionResourceResolver;
 
 import java.nio.file.Paths;
 import java.time.Duration;
@@ -35,6 +37,11 @@ public class WebConfig implements WebMvcConfigurer {
         LocaleChangeInterceptor lci = new LocaleChangeInterceptor();
         lci.setParamName("lang");
         return lci;
+    }
+
+    @Bean
+    public ResourceUrlEncodingFilter resourceUrlEncodingFilter() {
+        return new ResourceUrlEncodingFilter();
     }
 
     @Override
@@ -81,14 +88,16 @@ public class WebConfig implements WebMvcConfigurer {
                 )
                 .setCacheControl(cacheStatic);
 
-        // /css/**
+        // /css/** (versionado por hash de contenido para invalidar caché automáticamente al actualizar estilos)
         registry.addResourceHandler("/css/**")
                 .addResourceLocations(
                     staticFs + "css/",
                     staticTarget + "css/",
                     "classpath:/static/css/"
                 )
-                .setCacheControl(cacheStatic);
+                .setCacheControl(cacheStatic)
+                .resourceChain(true)
+                .addResolver(new VersionResourceResolver().addContentVersionStrategy("/**"));
 
         // /js/**
         registry.addResourceHandler("/js/**")
@@ -97,6 +106,8 @@ public class WebConfig implements WebMvcConfigurer {
                     staticTarget + "js/",
                     "classpath:/static/js/"
                 )
-                .setCacheControl(cacheStatic);
+                .setCacheControl(cacheStatic)
+                .resourceChain(true)
+                .addResolver(new VersionResourceResolver().addContentVersionStrategy("/**"));
     }
 }

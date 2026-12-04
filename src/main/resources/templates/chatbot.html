@@ -180,7 +180,9 @@
         }
         #chatFab, #chatBadge, #chatPopup { display: none !important; }
         @media (max-width: 640px) {
-            .chat-head { padding: 16px 18px; }
+            .chat-head { padding: 15px 16px; flex-wrap: wrap; gap: 10px 12px; }
+            .chat-head h4 { font-size: 1.08rem; }
+            .chat-head p { font-size: .74rem; line-height: 1.4; }
             .chat-box { padding: 16px; min-height: 360px; }
             .msg { max-width: 94%; }
             .chat-inp { padding: 12px; }
@@ -218,8 +220,8 @@
                     <h4><span class="online-dot"></span><span th:text="#{chatpage.head.title}">ODYSSEY AI — Concierge de Cartagena</span></h4>
                     <p th:text="#{chatpage.head.sub}">Conectado al catálogo en vivo · Playas · Historia · Tarifas DATT &amp; Transcaribe · Gastronomía</p>
                 </div>
-                <div class="d-flex align-items-center gap-2" sec:authorize="hasRole('ADMIN')">
-                    <button class="button button-glass" style="min-height:36px; padding:6px 14px; font-size:.74rem;"
+                <div class="d-flex align-items-center gap-2 ms-auto" sec:authorize="hasRole('ADMIN')">
+                    <button class="button button-glass" style="min-height:36px; padding:6px 14px; font-size:.74rem; white-space:nowrap;"
                             data-bs-toggle="modal" data-bs-target="#geminiKeyModal">
                         <i class="fas fa-key" style="color:var(--gold-light);"></i> Motor IA
                     </button>
@@ -319,6 +321,8 @@ function formatearMarkdownLigero(texto) {
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
+        .replace(/`(\/[\w-]+(?:\?[^\s`]+)?)`/g, '<a href="$1" class="chat-inline-link"><i class="fas fa-external-link-alt" style="font-size:.64rem;"></i>$1</a>')
+        .replace(/`([^`]+)`/g, '<code class="chat-inline-code">$1</code>')
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
         .replace(/\*(.*?)\*/g, '<em>$1</em>')
         .replace(/\n/g, '<br>');

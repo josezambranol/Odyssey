@@ -37,10 +37,10 @@
                 </button>
                 <div class="lang-switcher">
                     <a th:href="@{/idioma(lang='es')}" class="lang-btn"
-                       th:classappend="${#locale.language == 'es'} ? ' lang-active' : ''">🇨🇴 ES</a>
+                       th:classappend="${#locale.language == 'es'} ? ' lang-active' : ''"><i class="fas fa-globe-americas me-1" style="font-size:.68rem;color:var(--gold-light);"></i>ES</a>
                     <span class="lang-sep">|</span>
                     <a th:href="@{/idioma(lang='en')}" class="lang-btn"
-                       th:classappend="${#locale.language == 'en'} ? ' lang-active' : ''">🇺🇸 EN</a>
+                       th:classappend="${#locale.language == 'en'} ? ' lang-active' : ''">EN</a>
                 </div>
             </div>
         </div>
@@ -76,13 +76,13 @@
 
 <!-- ═══ FRAGMENTO: navbar-interno ═══════════════════════════ -->
 <header th:fragment="navbar-interno" class="home-header notranslate" translate="no">
-    <nav class="home-nav container" aria-label="Navegación principal">
-        <a href="/" class="home-brand" aria-label="Odyssey, inicio">
+    <nav class="home-nav container" aria-label="Navegación principal" th:attr="aria-label=#{nav.aria.main}">
+        <a href="/" class="home-brand" aria-label="Odyssey, inicio" th:attr="aria-label=#{nav.aria.brand}">
             <span class="home-brand-mark"><i class="fas fa-compass"></i></span>
             <span><strong>Odyssey</strong><small>Cartagena de Indias</small></span>
         </a>
         <button class="home-nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navInt"
-                aria-controls="navInt" aria-expanded="false" aria-label="Abrir navegación">
+                aria-controls="navInt" aria-expanded="false" aria-label="Abrir navegación" th:attr="aria-label=#{nav.aria.toggle}">
             <span aria-hidden="true">☰</span>
         </button>
         <div class="collapse home-nav-collapse" id="navInt">
@@ -98,9 +98,9 @@
             </div>
             <div class="home-lang-mobile">
                 <a th:href="@{/idioma(lang='es')}" class="home-lang-pill"
-                   th:classappend="${#locale.language == 'es'} ? ' lang-active' : ''">🇨🇴 ES</a>
+                   th:classappend="${#locale.language == 'es'} ? ' lang-active' : ''"><i class="fas fa-globe-americas"></i> ES</a>
                 <a th:href="@{/idioma(lang='en')}" class="home-lang-pill"
-                   th:classappend="${#locale.language == 'en'} ? ' lang-active' : ''">🇺🇸 EN</a>
+                   th:classappend="${#locale.language == 'en'} ? ' lang-active' : ''">EN</a>
             </div>
             <div class="home-nav-actions">
                 <th:block th:if="${session.usuarioId != null}">
@@ -362,6 +362,8 @@
         function formatChatMd(raw) {
             if (!raw) return '';
             let s = raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            s = s.replace(/`(\/[\w-]+(?:\?[^\s`]+)?)`/g, '<a href="$1" class="chat-inline-link">$1</a>');
+            s = s.replace(/`([^`]+)`/g, '<code class="chat-inline-code">$1</code>');
             s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
             s = s.replace(/\*(.+?)\*/g, '<em>$1</em>');
             s = s.replace(/\n/g, '<br>');

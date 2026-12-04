@@ -29,6 +29,7 @@ Copiar y completar este bloque al reportar una nueva falla o corrida de pruebas:
 | 2026-11-19 | QA Humano en Navegador | `http://localhost:8080` (anónimo, usuario registrado y admin) | 12 hallazgos documentados en Fase 7 | Originó los bloques 7.1, 7.2 y 7.3 en `docs/05_PLAN_FASES_Y_REGLAS.md` |
 | 2026-11-19 | Suite Maven (`mvn -B clean package`) | Perfil `test` (H2): `AuthWorkflowIntegrationTest`, REST controllers y servicios | **33/33 pasaron** (`0` fallos, `0` errores, `0` omitidos) | Ejecutado tras finalizar las ediciones de la Fase 7 |
 | 2026-11-19 | Verificación Contenedores Docker | `docker ps` | **Pendiente / Daemon apagado** | Docker Desktop detenido (`open //./pipe/dockerDesktopLinuxEngine`); pendiente reconstruir stack (`docker compose up -d --build`) y re-testear en navegador |
+| 2026-12-04 | Suite Maven + Docker Compose + QA Navegador (`PC 1440×900` y `Móvil 390×844`) | 19 rutas públicas/privadas, cambio `ES/EN`, consulta `/chatbot`, `/admin` y modales sobre `odyssey_mysql` + `odyssey_backend` | **34/34 tests en verde** · **19/19 rutas HTTP `200`** · **`ERR-016` resuelto** | Stack Docker verificado en vivo; versionado por hash en CSS/JS y pulido visual/responsive del sistema editorial Stitch (`b29a793`) |
 
 ---
 
@@ -134,3 +135,18 @@ Copiar y completar este bloque al reportar una nueva falla o corrida de pruebas:
   - En `/mapa` a `390×844`, `.hud-top-left` heredaba `max-width: calc(100% - 294px)` quedando colapsada a `47.6 px` de ancho, y `.hud-bottom-left` tapaba los botones de zoom `+`/`-` de Leaflet.
   - `#chatFab` (`58×58`) y `.back-to-top` tapaban controles primarios en el primer pantallazo móvil (botón `Buscar`, pestañas de `/eventos`, select de `/transporte`) y `#chatFab` aparecía incluso dentro de `/chatbot`.
 - **Solución:** Restablecido `max-width: none` en `@media (max-width: 991px)` y ancho `calc(100% - 76px)` en `.hud-bottom-left` de `/mapa`; ocultado `#chatFab`/`#chatPopup` dentro de `/chatbot`; reducido `#chatFab` a `46×46` en móvil y activado `.back-to-top` solo tras hacer scroll (`window.scrollY > 300`).
+
+---
+
+## Auditoría Post-Rediseño Editorial Stitch y Verificación en Docker (2026-12-04)
+
+### [ERR-016] Caché estática sin invalidación por hash y ajustes visuales/responsivos tras unificación Stitch (`b29a793`)
+- **Fecha:** 2026-12-04 · **Origen:** QA Navegador en vivo (`Docker Compose`: `1440×900` y `390×844`) · **Severidad:** Media · **Estado:** Resuelto y verificado
+- **Ruta / Componente:** `WebConfig.java`, `odyssey-travela.css`, `guia.html`, `mapa.html`, `actividades.html`, `chatbot.html`, `fragments.html`, `registro.html`, `admin.html`, `index.html`, `messages*.properties`
+- **Descripción:**
+  - `WebConfig` servía `/css/**` y `/js/**` con `Cache-Control: public, max-age=2592000` (30 días) sin `VersionResourceResolver`, haciendo que navegadores con caché previa conservaran `odyssey-travela.css` antiguo (colisionando `nav.ed-breadcrumb` con `span.eyebrow` en 9 sub-heros internos y subrayando `.home-brand` en `/mapa`).
+  - En `/guia` móvil (`390×844`), `.ed-anchor-list` combinaba `justify-content: center` con `overflow-x: auto`, recortando `Historia` y la mitad de `Barrios` fuera del borde izquierdo (`x < 0`).
+  - Controles `<select>` con `.form-select`/`.select-pais` mostraban doble indicador desplegable; tarjetas de `/actividades` duplicaban la categoría; `/chatbot` imprimía backticks literales en rutas (ej. `` `/mapa` ``); `/registro` conservaba azul Bootstrap por defecto; y `/admin` apilaba tres cabeceras `<h1>` completas sin barra de anclas ni `role="dialog"` en sus modales.
+- **Solución / Evidencia:**
+  - Habilitado `ResourceUrlEncodingFilter` + `VersionResourceResolver` por hash MD5 de contenido en `WebConfig.java` para `/css/**` y `/js/**` (`/css/odyssey-travela-<hash>.css`), manteniendo caché de 30 días con invalidación instantánea ante cambios.
+  - Apilado vertical explícito en `.editorial-subhero-inner`, centrado seguro (`width: max-content; max-width: 100%; margin: 0 auto; justify-content: flex-start`) en `.ed-anchor-list` de `/guia`, normalización nativa `menulist` en `<select>`, fila deslizable + botón móvil de capas (`#mobileLayerToggle`) en `/mapa`, retiro de categoría duplicada en `/actividades`, chips clicables `.chat-inline-link` en `/chatbot` y `fragments.html`, paleta Stitch en `/registro`, barra sticky + encabezados `.ed-section-head` + `role="dialog"` en modales de `/admin`, y `aria-label` internacionalizados en `ES/EN`.

@@ -80,12 +80,12 @@
 <div th:replace="~{fragments :: topbar}"></div>
 
 <header class="home-header">
-    <nav class="home-nav container" aria-label="Navegación principal">
-        <a href="/" class="home-brand" aria-label="Odyssey, inicio">
+    <nav class="home-nav container" aria-label="Navegación principal" th:attr="aria-label=#{nav.aria.main}">
+        <a href="/" class="home-brand" aria-label="Odyssey, inicio" th:attr="aria-label=#{nav.aria.brand}">
             <span class="home-brand-mark"><i class="fas fa-compass"></i></span>
             <span><strong>Odyssey</strong><small>Cartagena de Indias</small></span>
         </a>
-        <button class="home-nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#homeNav" aria-controls="homeNav" aria-expanded="false" aria-label="Abrir navegación"><span aria-hidden="true">☰</span></button>
+        <button class="home-nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#homeNav" aria-controls="homeNav" aria-expanded="false" aria-label="Abrir navegación" th:attr="aria-label=#{nav.aria.toggle}"><span aria-hidden="true">☰</span></button>
         <div class="collapse home-nav-collapse" id="homeNav">
             <div class="home-nav-links">
                 <a href="/" class="active" th:text="#{nav.inicio}">Inicio</a>
@@ -94,6 +94,14 @@
                 <a href="/actividades" th:text="#{nav.actividades}">Actividades</a>
                 <a href="/transporte" th:text="#{nav.transporte}">Transporte</a>
                 <a href="/mapa" th:text="#{nav.mapa}">Mapa</a>
+                <a href="/escaner"><i class="fas fa-camera-retro me-1"></i>Escáner</a>
+                <a href="/chatbot" class="nav-ai-link"><i class="fa fa-robot me-1"></i>IA</a>
+            </div>
+            <div class="home-lang-mobile">
+                <a th:href="@{/idioma(lang='es')}" class="home-lang-pill"
+                   th:classappend="${#locale.language == 'es'} ? ' lang-active' : ''"><i class="fas fa-globe-americas"></i> ES</a>
+                <a th:href="@{/idioma(lang='en')}" class="home-lang-pill"
+                   th:classappend="${#locale.language == 'en'} ? ' lang-active' : ''">EN</a>
             </div>
             <th:block th:if="${session.usuarioId == null}"><a href="/login" class="home-nav-cta" th:text="#{nav.iniciarSesion}">Iniciar sesión</a></th:block>
             <th:block th:if="${session.usuarioId != null}"><a href="/menu" class="home-nav-cta"><i class="fas fa-compass me-2"></i><span th:text="#{nav.miPanel}">Mi panel</span></a></th:block>
@@ -106,7 +114,7 @@
         <div class="editorial-hero-backdrop"></div>
         <div class="container editorial-hero-grid">
             <div class="editorial-hero-copy">
-                <span class="eyebrow eyebrow-light"><i class="fas fa-certificate"></i> <span th:text="#{hero.slide1.badge}">Patrimonio UNESCO 1984</span></span>
+                <span class="eyebrow eyebrow-light"><i class="fas fa-certificate"></i> <span th:text="#{topbar.unesco}">Patrimonio UNESCO 1984</span></span>
                 <h1 id="hero-title"><span th:text="#{home.hero.l1}">La Ciudad Heroica</span><span th:text="#{home.hero.l2}">donde el Caribe</span><span th:text="#{home.hero.l3}">abraza la</span><em th:text="#{home.hero.em}">Historia</em></h1>
                 <p th:text="#{hero.slide1.sub}">Explora libremente los sitios emblemáticos, playas e islas de Cartagena. Sin registros obligatorios: tu cuenta solo es necesaria para dejar reseñas y recibir novedades de tus lugares favoritos.</p>
                 <div class="hero-actions">
@@ -114,7 +122,7 @@
                     <a href="/mapa" class="button button-glass"><i class="fas fa-satellite-dish"></i><span th:text="#{home.hero.radar}">Radar Cerca de Mí</span></a>
                 </div>
             </div>
-            <div class="hero-mosaic" aria-label="Postales de Cartagena">
+            <div class="hero-mosaic" aria-label="Postales de Cartagena" th:attr="aria-label=#{home.hero.mosaicAria}">
                 <figure class="hero-mosaic-main"><img src="/img/hero-murallas.jpg" alt="Murallas de Cartagena al atardecer" decoding="async" fetchpriority="high"></figure>
                 <figure><img src="/img/hero-playa-blanca.jpg" alt="Playa Blanca en Barú" decoding="async"></figure>
                 <figure><img src="/img/hero-getsemani.jpg" alt="Calles coloridas de Getsemaní" decoding="async"></figure>
@@ -122,7 +130,7 @@
         </div>
         <div class="container hero-search-wrap">
             <form class="hero-search" action="/buscar" method="get" data-search-form>
-                <label class="search-category"><span th:text="#{home.search.exploreBy}">Explorar por</span><select name="categoriaId" aria-label="Categoría"><option value="" th:text="#{home.search.allCategories}">Todas las categorías</option><option th:each="cat : ${categorias}" th:value="${cat.id}" th:text="${#messages.msg('cat.' + cat.nombreClave)}">Categoría</option></select></label>
+                <label class="search-category"><span th:text="#{home.search.exploreBy}">Explorar por</span><select name="categoriaId" aria-label="Categoría" th:attr="aria-label=#{home.search.catAria}"><option value="" th:text="#{home.search.allCategories}">Todas las categorías</option><option th:each="cat : ${categorias}" th:value="${cat.id}" th:text="${#messages.msg('cat.' + cat.nombreClave)}">Categoría</option></select></label>
                 <label class="search-query"><span class="visually-hidden" th:text="#{index.buscar}">Buscar en Odyssey</span><i class="fas fa-search"></i><input type="search" name="q" th:placeholder="#{home.search.queryPlaceholder}" placeholder="¿Qué quieres descubrir en Cartagena? (Ej: San Felipe, Barú, Celele...)" autocomplete="off"></label>
                 <button type="submit" class="button button-primary" th:text="#{index.buscar}">Buscar</button>
             </form>

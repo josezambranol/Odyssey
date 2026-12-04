@@ -80,6 +80,7 @@ mvn spring-boot:run
 | Suite de Verificación | Estado | Cobertura Funcional |
 | :--- | :--- | :--- |
 | `mvn -B test` + **JaCoCo** | **48 / 48 pruebas en verde** (`0` fallos, `0` warnings Thymeleaf) | Auth/OTP, RBAC, Haversine, SSE Virtual Threads, RAG Vectorial, Clima Marino, VAPID `P-256`, Ley 1581 ARCO/ESCNNA, Visión Anti-Sobrecobros y Pases QR `HMAC-SHA256` |
+| **QA Navegador PC / Móvil & Rendimiento** | **16 bloques (`ERR-001`–`ERR-016`) resueltos** (`1440×900` y `390×844`) | Sistema editorial **Stitch** unificado, invalidación de caché por hash MD5 (`VersionResourceResolver`), GZIP + `Cache-Control` 30d e imágenes optimizadas `-73.8%` |
 | **GitHub Actions CI** | Activo en cada `push` y `PR` | Guardia anti-fuga de API Keys + Suite JUnit 5/MockMvc + Reporte JaCoCo + Construcción `Dockerfile` multi-stage |
 
 ### Documentación del Repositorio

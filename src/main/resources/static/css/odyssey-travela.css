@@ -377,15 +377,26 @@ h1,h2,h3,h4,h5,.display-1,.display-2,.display-3 {
 .auth-left-content { position:absolute; bottom:40px; left:40px; right:40px; color:#fff; }
 .auth-right { flex:1; display:flex; align-items:center; justify-content:center; background:var(--cream); padding:32px 20px; }
 .auth-form-box { width:100%; max-width:460px; background:#fff; border-radius:20px; padding:36px 40px; box-shadow:0 12px 40px rgba(11,45,107,.12); }
-.select-pais {
-    -webkit-appearance: none !important;
-    -moz-appearance: none !important;
-    appearance: none !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a5568' d='M2 4l4 4 4-4z'/%3E%3C/svg%3E") !important;
-    background-repeat: no-repeat !important;
-    background-position: right 14px center !important;
-    background-size: 12px 12px !important;
-    padding-right: 38px !important;
+select.form-select,
+select.calc-select,
+.select-pais,
+.admin-section select,
+.odyx-field select {
+    display: flex !important;
+    align-items: center !important;
+    -webkit-appearance: menulist !important;
+    -moz-appearance: menulist !important;
+    appearance: auto !important;
+    background-image: none !important;
+    padding-right: 14px !important;
+}
+.search-category select {
+    display: flex;
+    align-items: center;
+    -webkit-appearance: menulist;
+    appearance: auto;
+    background-image: none !important;
+    padding-right: 6px;
 }
 @media (min-width: 992px) {
     .odyssey-footer-safe { padding-left: 96px !important; padding-right: 96px !important; }
@@ -720,9 +731,9 @@ h1,h2,h3,h4,h5,.display-1,.display-2,.display-3 {
     border-bottom: 1px solid rgba(11,45,107,.08);
     backdrop-filter: blur(16px);
 }
-.home-header a { text-decoration: none; }
+.home-header a { text-decoration: none !important; }
 .home-nav { min-height: 76px; display: flex; align-items: center; gap: 30px; }
-.home-brand { display: inline-flex; align-items: center; gap: 11px; color: var(--azul-dark); }
+.home-brand { display: inline-flex; align-items: center; gap: 11px; color: var(--azul-dark); text-decoration: none !important; }
 .home-brand:hover { color: var(--azul); }
 .home-brand-mark {
     width: 39px; height: 39px; display: grid; place-items: center;
@@ -980,8 +991,9 @@ h1,h2,h3,h4,h5,.display-1,.display-2,.display-3 {
     .hero-search > * { min-width: 0; max-width: 100%; }
     .search-category { border-right: 0; border-bottom: 1px solid #e7dfd0; }
     .search-query { min-height: 44px; padding: 0 10px; }
-    .quick-searches { justify-content: center; color: #c7d0e7; }
-    .nautical-stats { padding-top: 145px; }
+    .search-query input { font-size: .82rem; }
+    .quick-searches { justify-content: flex-start; padding-right: 56px; color: #c7d0e7; }
+    .nautical-stats { padding-top: 152px; }
     .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .stats-grid article { border-bottom: 1px solid rgba(255,255,255,.13); }
     .stats-grid article:nth-child(2) { border-right: 0; }
@@ -1132,6 +1144,12 @@ h1,h2,h3,h4,h5,.display-1,.display-2,.display-3 {
 .editorial-subhero-inner {
     position: relative;
     z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.editorial-subhero-inner > .editorial-subhero-grid {
+    width: 100%;
 }
 .editorial-subhero-grid {
     display: grid;
@@ -1247,7 +1265,11 @@ h1,h2,h3,h4,h5,.display-1,.display-2,.display-3 {
     display: flex;
     gap: 8px;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 2px 4px;
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
@@ -1592,4 +1614,34 @@ h1,h2,h3,h4,h5,.display-1,.display-2,.display-3 {
     .ed-form-card { padding: 24px 20px; }
     .ed-surface { padding: 20px 18px; }
     .ed-footer-bottom { justify-content: center; text-align: center; }
+}
+
+/* ── Enlaces y código inline en respuestas del Chatbot ── */
+.chat-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 8px;
+    border-radius: 6px;
+    background: var(--gold-pale);
+    color: var(--azul-dark) !important;
+    font-family: 'Jost', sans-serif;
+    font-size: .78rem;
+    font-weight: 700;
+    border: 1px solid rgba(200,150,62,.35);
+    text-decoration: none !important;
+    transition: background .2s ease, color .2s ease;
+}
+.chat-inline-link:hover {
+    background: var(--azul);
+    color: #fff !important;
+    border-color: var(--azul);
+}
+.chat-inline-code {
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: #f4efe4;
+    color: var(--azul-dark);
+    font-size: .82em;
+    font-weight: 600;
 }

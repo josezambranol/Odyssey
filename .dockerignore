@@ -4,10 +4,9 @@
 **/.idea
 **/.vscode
 **/.sts4
-target/test-classes
-target/generated-sources
-target/surefire-reports
-target/odyssey-0.0.1-SNAPSHOT.jar.original
+target/
+.env
+.env.*
 *.md
 docs/
 sql/
