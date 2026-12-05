@@ -1,6 +1,7 @@
 # ⛵ Odyssey `v5.0.0` — Smart Destination Platform (Cartagena de Indias)
 
 [![Odyssey CI](https://github.com/josezambranol/Odyssey/actions/workflows/ci.yml/badge.svg)](https://github.com/josezambranol/Odyssey/actions/workflows/ci.yml)
+[![Live Showcase](https://img.shields.io/badge/Live%20Showcase-GitHub%20Pages-1f6feb?style=flat-square&logo=github)](https://josezambranol.github.io/Odyssey/)
 ![Version](https://img.shields.io/badge/Release-v5.0.0-d4a64a?style=flat-square)
 ![Java 21](https://img.shields.io/badge/Java-21%20LTS%20%2B%20Virtual%20Threads-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![Spring Boot 3.2](https://img.shields.io/badge/Spring%20Boot-3.2.5-6DB33F?style=flat-square&logo=springboot&logoColor=white)
@@ -9,6 +10,8 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-0b2d6b?style=flat-square)
 
 Plataforma turística **PWA Offline-First** y **Smart Destination** para **Cartagena de Indias (Patrimonio UNESCO 1984)**, construida con **Java 21 (*Project Loom Virtual Threads*)** y **Spring Boot 3**. Combina streaming de IA en tiempo real (**SSE + Voz Bilingüe ES/EN**), búsqueda híbrida con **Embeddings Vectoriales**, **Visión Multimodal Anti-Sobrecobros**, **Pases QR firmados con `HMAC-SHA256`**, **Pronóstico Marino/UV**, **Web Push `VAPID P-256`** y **cumplimiento legal colombiano verificable**.
+
+> 🌐 **Showcase Web en Vivo:** **[josezambranol.github.io/Odyssey](https://josezambranol.github.io/Odyssey/)** · 📄 **Documentación Técnica Completa:** [`/docs`](./docs/)
 
 ---
 
@@ -35,6 +38,11 @@ flowchart LR
     CORE -.->|Pronóstico Costero| METEO["🌊 Open-Meteo"]
     CORE --> OBS["📊 Actuator + Micrometer Prometheus"]
 ```
+
+### Decisiones Técnicas y Trade-offs
+- **Java 21 *Virtual Threads* + `SSE` frente a stack reactivo (`WebFlux`):** Permite escalar conexiones concurrentes de streaming e I/O hacia APIs externas (Gemini, Open-Meteo, JDBC) conservando trazas de pila legibles, transacciones JPA estándar y menor complejidad de mantenimiento.
+- **Verificación QR *Stateless* (`HMAC-SHA256`) frente a consulta en BD:** Los pases turísticos se validan en tiempo constante (`MessageDigest.isEqual`) sin golpear MySQL en cada escaneo, garantizando baja latencia e inmunidad ante enumeración de tokens.
+- **Auditoría visual en memoria (`RAM-only`) frente a almacenamiento en bucket:** Las fotos de menús/facturas se procesan como flujos efímeros en memoria sin tocar disco, reduciendo superficie de exposición de datos personales bajo la Ley 1581 de 2012.
 
 ---
 
