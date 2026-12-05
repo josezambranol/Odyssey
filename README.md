@@ -13,6 +13,12 @@ Plataforma turística **PWA Offline-First** y **Smart Destination** para **Carta
 
 > 🌐 **Showcase Web en Vivo:** **[josezambranol.github.io/Odyssey](https://josezambranol.github.io/Odyssey/)** · 📄 **Documentación Técnica Completa:** [`/docs`](./docs/)
 
+<p align="center">
+  <a href="https://josezambranol.github.io/Odyssey/">
+    <img src="./docs/images/odyssey-preview.png" width="100%" alt="Vista previa de la interfaz editorial de Odyssey Cartagena" />
+  </a>
+</p>
+
 ---
 
 ## 🌟 Capacidades de Ingeniería (`v1.0` → `v5.0`)
