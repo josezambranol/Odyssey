@@ -13,7 +13,7 @@ RUN mvn clean package -DskipTests -B
 # ══════════════════════════════════════════════════════════════════
 # ETAPA 2: Runtime Optimizado con JRE 21 Alpine + Virtual Threads
 # ══════════════════════════════════════════════════════════════════
-FROM eclipse-temurin:21-jre-alpine AS runner
+FROM eclipse-temurin:25-jre-alpine AS runner
 
 LABEL maintainer="Equipo Odyssey <soporte@odyssey.com>"
 LABEL description="Odyssey 5.0.0 - Smart Destination: Visión Multimodal, RAG Vectorial, Pases QR HMAC & PWA"
